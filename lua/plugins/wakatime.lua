@@ -1,5 +1,8 @@
-if vim.env.WAKATIME_ENABLED then
-	return { "wakatime/vim-wakatime", lazy = false }
-else
-	return {}
-end
+return {
+	"wakatime/vim-wakatime",
+	lazy = false,
+	cond = function()
+		return vim.fn.filereadable(vim.fn.expand("~/.wakatime.cfg")) == 1
+			or (os.getenv("WAKATIME_API_KEY") or "") ~= ""
+	end,
+}
